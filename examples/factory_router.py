@@ -1,4 +1,4 @@
-"""Route tasks through the Factory Router with model="auto".
+"""Route tasks through Auto with model="auto".
 
 Each task runs in its own session pinned to model="auto", and the raw
 create_message notification reports which underlying model the router
