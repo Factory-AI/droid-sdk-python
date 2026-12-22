@@ -19,6 +19,7 @@ from collections.abc import AsyncIterator  # noqa: TC003
 from typing import Any
 
 from droid_sdk._attribution import sdk_process_environment
+from droid_sdk._exec_args import DEFAULT_EXEC_ARGS
 from droid_sdk._util import consume_task_result
 from droid_sdk.errors import DroidConnectionError, DroidProcessError
 
@@ -49,15 +50,6 @@ _SENSITIVE_ASSIGNMENT = re.compile(
 )
 _BEARER_TOKEN = re.compile(r"(?i)\bbearer\s+\S+")
 _KEY_LIKE_TOKEN = re.compile(r"(?i)\b(?:api|pk|sk)[_-][A-Za-z0-9_-]{8,}\b")
-
-# Default arguments for droid exec subprocess
-_DEFAULT_EXEC_ARGS = [
-    "exec",
-    "--input-format",
-    "stream-jsonrpc",
-    "--output-format",
-    "stream-jsonrpc",
-]
 
 
 class ProcessTransport:
@@ -93,7 +85,7 @@ class ProcessTransport:
         """
         self._exec_path = exec_path
         self._exec_args = (
-            exec_args if exec_args is not None else list(_DEFAULT_EXEC_ARGS)
+            exec_args if exec_args is not None else list(DEFAULT_EXEC_ARGS)
         )
         self._cwd = cwd
         self._env = env
