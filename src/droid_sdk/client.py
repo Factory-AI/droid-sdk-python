@@ -371,8 +371,12 @@ class DroidClient:
             system_prompt: Optional creation-time behavioral prompt.
             spec_mode_model_id: Optional spec mode model ID.
             spec_mode_reasoning_effort: Optional spec mode reasoning effort.
-            decomp_session_type: Session type for mission decomposition.
-            decomp_mission_id: Mission ID for worker sessions.
+            decomp_session_type: Session type for mission decomposition. Deprecated:
+                pass a ``mission-session`` tag in ``tags`` with metadata ``role``
+                and ``missionId`` instead.
+            decomp_mission_id: Mission ID for worker sessions. Deprecated: pass a
+                ``mission-session`` tag in ``tags`` with metadata ``role`` and
+                ``missionId`` instead.
             skip_permissions_unsafe: Skip permission checks.
             compaction_threshold_check_enabled: Whether to check the context
                 compaction threshold.
