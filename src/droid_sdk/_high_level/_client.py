@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from droid_sdk._exec_args import DEFAULT_EXEC_ARGS
 from droid_sdk._util import run_to_completion
 from droid_sdk.client import DroidClient
 from droid_sdk.errors import (
@@ -52,14 +53,7 @@ def _runtime_transport(
     executable = "droid" if runtime.executable is None else str(runtime.executable)
     return ProcessTransport(
         exec_path=executable,
-        exec_args=[
-            "exec",
-            "--input-format",
-            "stream-jsonrpc",
-            "--output-format",
-            "stream-jsonrpc",
-            *runtime.args,
-        ],
+        exec_args=[*DEFAULT_EXEC_ARGS, *runtime.args],
         cwd=str(cwd),
         env=env,
     )
